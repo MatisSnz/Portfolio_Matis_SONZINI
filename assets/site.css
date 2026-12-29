@@ -804,6 +804,7 @@ html:not(.js) .cycle-w:first-child { opacity: 1; transform: none; }
 .tl b { display: block; font-family: var(--f-d); font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; }
 .tl li div span { display: block; margin-top: 0.3rem; color: var(--ink-2); line-height: 1.4; }
 @media (min-width: 1101px) { .tl-sec .tl ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tl-sec .tl li { grid-template-columns: auto minmax(0, 1fr); align-items: center; } }
+@media (min-width: 1101px) { .tl--4 ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tl-sec .tl li { align-content: center; }
 .tl li.tl-more { background: var(--ink); color: var(--white); }
 .tl li.tl-more div span { color: #C9D3F2; }
