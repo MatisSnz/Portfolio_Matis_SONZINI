@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matissonzini.com/sitemap.xml
+Sitemap: https://matissnz.github.io/Portfolio_Matis_SONZINI/sitemap.xml
