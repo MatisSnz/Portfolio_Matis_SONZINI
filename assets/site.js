@@ -218,6 +218,14 @@
     return c;
   }
 
+  // vidéos de la grille « Je conçois, et je produis » : même lecteur que le carrousel
+  $$('.fmt li[data-v]').forEach(function (li) {
+    var im = $('img', li);
+    var media = $('.cmp-media', card({ v: li.dataset.v, poster: im.getAttribute('src'), brand: 'Tailleur Auto', title: li.dataset.t }));
+    li.replaceChild(media, im);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (!en[0].isIntersecting && active === media) stop(media); }).observe(media);
+  });
+
   if (rail) {
     var items = NEW.slice(), i = 0;
     while (i < V.length || i < I.length) {
@@ -268,7 +276,7 @@
 
     // pause la vidéo active quand elle sort de l'écran
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { if (!en[0].isIntersecting) stop(active); }, { threshold: 0 }).observe(rail);
+      new IntersectionObserver(function (en) { if (!en[0].isIntersecting && active && rail.contains(active)) stop(active); }, { threshold: 0 }).observe(rail);
     }
   }
 

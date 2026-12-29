@@ -673,10 +673,13 @@ html:not(.js) .cycle-w:first-child { opacity: 1; transform: none; }
 .story-cta { position: absolute; left: 1.6rem; right: 1.6rem; bottom: 1.8rem; background: var(--white); color: var(--ink); border-radius: 999px; padding: 0.75rem; text-align: center; font-weight: 600; }
 .tel-note { font-size: 0.92rem; color: var(--ink-2); margin-top: 0.9rem; text-align: center; max-width: none; }
 
-.fmt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.fmt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.8rem, 1.2vw, 1.25rem); }
 .fmt li { display: grid; gap: 0.15rem; align-content: start; }
-.fmt img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r-lg); margin-bottom: 0.7rem; }
-.fmt li:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 4rem); }
+.fmt li > img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.fmt li > img, .fmt .cmp-media { border-radius: 24px; margin-bottom: 0.7rem; cursor: pointer; transition: transform 0.4s var(--ease); }
+.fmt li > img { cursor: default; }
+.fmt li:hover > img, .fmt li:hover .cmp-media { transform: translateY(-6px); }
+.fmt li:nth-child(even) { margin-top: clamp(1.25rem, 2.6vw, 2.75rem); }
 .fmt b { font-family: var(--f-d); font-size: 1.3rem; letter-spacing: -0.02em; }
 .fmt span { color: var(--ink-2); font-size: 0.98rem; }
 
@@ -771,9 +774,10 @@ html:not(.js) .cycle-w:first-child { opacity: 1; transform: none; }
   .vis--ph .vis-grid { grid-template-columns: 120px minmax(0, 1fr); } .vis--ph .vis-txt { grid-column: 1 / -1; }
   .show + .show > a { order: 0; }
   .v-hero-grid { min-height: 0; } .v-3d { max-width: 330px; margin-block: -0.5rem; }
-  .fmt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fmt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pf:nth-child(n) { grid-column: span 12; min-height: 0; } .tip { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 560px) { .fmt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tris, .steps { grid-template-columns: minmax(0, 1fr); } .tri { min-height: 11rem; } .vis--ph .vis-grid { grid-template-columns: minmax(0, 1fr); } .vis-ph { width: 130px; } .sibs a { min-height: 7.5rem; } .score { grid-template-columns: minmax(0, 1fr); } .score-n { justify-items: start; } }
 .pillar .link-arrow { font-size: 1.05rem; }
 .offer .btn + .link-arrow { margin-top: 0; }
