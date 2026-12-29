@@ -668,6 +668,26 @@ html:not(.js) .cycle-w:first-child { opacity: 1; transform: none; }
 .tel { justify-self: center; width: min(100%, 330px); }
 .tel-in { background: var(--ink); border-radius: 46px; padding: 13px; }
 .story { aspect-ratio: 9 / 16; border-radius: 34px; padding: 2.2rem 1.6rem 1.6rem; display: grid; align-content: center; gap: 1rem; position: relative; }
+.ang-sec .story { align-content: start; gap: 0.7rem; padding-top: 0; overflow: hidden; }
+.ang-sec .story-h { font-size: 1.95rem; }
+.scene { display: block; width: calc(100% + 3.2rem); max-width: none; margin: 0 -1.6rem 0.5rem; height: auto; font-family: var(--f-d); }
+.scene [class^="sc-"] { transform-box: fill-box; }
+.sc-shake { animation: scShake 2.6s ease-in-out infinite; transform-origin: center; }
+.sc-pop { animation: scPop 0.5s 0.35s var(--ease) both; transform-origin: center; }
+.sc-tw { animation: scTw 2.2s ease-in-out infinite; transform-origin: center; }
+.sc-d { animation-delay: 0.7s; }
+.sc-up { animation: scUp 2.8s var(--ease) infinite alternate; }
+.sc-drop { animation: scDrop 0.45s var(--ease) both; }
+.sc-rise { animation: scRise 0.8s 0.1s var(--ease) both; }
+.sc-sway { animation: scSway 3s ease-in-out infinite alternate; transform-origin: 20% 100%; }
+@keyframes scShake { 0%, 55%, 100% { transform: none; } 62%, 78% { transform: rotate(-2.5deg) translateX(-2px); } 70%, 86% { transform: rotate(2.5deg) translateX(2px); } }
+@keyframes scPop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes scTw { 50% { transform: scale(0.72); } }
+@keyframes scUp { 0%, 15% { transform: translateY(34px); } 60%, 100% { transform: none; } }
+@keyframes scDrop { from { opacity: 0; transform: translateY(-30px); } }
+@keyframes scRise { from { transform: translateY(60px); } }
+@keyframes scSway { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
 .story[hidden] { display: none; }
 .story-h { font-family: var(--f-d); font-weight: 700; font-size: 2.15rem; line-height: 1.04; letter-spacing: -0.03em; }
 .story-cta { position: absolute; left: 1.6rem; right: 1.6rem; bottom: 1.8rem; background: var(--white); color: var(--ink); border-radius: 999px; padding: 0.75rem; text-align: center; font-weight: 600; }
