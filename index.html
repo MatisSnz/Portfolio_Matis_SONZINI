@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matis Sonzini, consultant Ads, Créa et Marketing à Lyon</title>
-<meta name="description" content="Consultant freelance à Lyon : Meta Ads, TikTok Ads, stratégie créative et marketing global. 25+ entreprises accompagnées, plus de 3 M€ de budgets gérés.">
+<meta name="description" content="Consultant freelance à Lyon : Meta Ads, TikTok Ads, stratégie créative, création de sites et formation IA. 25+ entreprises, plus de 3 M€ de budgets gérés.">
 <meta name="author" content="Matis Sonzini">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F3F6FC">
@@ -46,7 +46,9 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paid Social Ads Full Funnel" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audit et stratégie créative" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pilotage et reporting" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stratégie cross-canal" } }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stratégie cross-canal" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de sites web" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formation IA" } }
   ],
   "sameAs": ["https://www.linkedin.com/in/matis-sonzini/"]
 }
@@ -81,7 +83,8 @@
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Matis Sonzini, accueil">Matis Sonzini</a>
-    <nav class="nav-links" aria-label="Navigation principale">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Navigation principale">
       <a href="#expertise">Expertise</a>
       <a href="#campagnes">Campagnes</a>
       <a href="#parcours">Parcours</a>
@@ -174,8 +177,8 @@
         <ul>
           <li>Personas, méthode SONCASE, hooks et angles</li>
           <li>Scénarios vidéo, UGC, briefs créatifs, A/B testing</li>
-          <li>Production : visuels performance, formats natifs</li>
-          <li>Canva, CapCut, HTML/CSS ads</li>
+          <li>Production : visuels performance, formats natifs, éléments 3D</li>
+          <li>Canva, CapCut, HTML/CSS ads, Blender piloté par IA</li>
         </ul>
         <p class="pillar-proof"><strong>Vécu chez :</strong> IKOM (creative strategist orienté performance et CA), en freelance et sur 25+ comptes.</p>
       </article>
@@ -184,8 +187,9 @@
     <div class="ia-band" data-r data-lowpoly-host>
       <div>
         <h3>Et en transversal : l'IA et l'automatisation.</h3>
-        <p>Des outils IA pour accélérer l'analyse et automatiser les recommandations, avec des prompts spécialisés construits pour chaque compte.</p>
-        <ul class="chips"><li class="chip">Claude</li><li class="chip">ChatGPT</li><li class="chip">Prompts sur mesure</li><li class="chip">Automatisation</li></ul>
+        <p>Des outils IA pour accélérer l'analyse et automatiser les recommandations, avec des prompts spécialisés construits pour chaque compte. Je crée aussi des éléments 3D par IA avec Blender, pour vos pubs comme pour votre site.</p>
+        <ul class="chips"><li class="chip">Claude</li><li class="chip">ChatGPT</li><li class="chip">Prompts sur mesure</li><li class="chip">Automatisation</li><li class="chip">3D avec Blender</li></ul>
+        <a class="link-arrow" href="#formation-ia"><span>Je forme aussi à l'IA</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="ia-3d"><canvas data-lowpoly="ia" aria-hidden="true"></canvas></div>
     </div>
@@ -233,7 +237,7 @@
     <div class="rail-head" data-r>
       <div class="sec-head" style="margin:0">
         <h2 style="max-width:18ch">Des campagnes que vous avez peut-être croisées.</h2>
-        <p class="lead">Glissez pour parcourir, survolez une vidéo pour la lancer, cliquez pour l'écouter.</p>
+        <p class="lead"><span class="on-mouse">Glissez pour parcourir, survolez une vidéo pour la lancer, cliquez pour l'écouter.</span><span class="on-touch">Balayez pour parcourir, touchez une vidéo pour la lancer.</span></p>
       </div>
       <div class="rail-ctl">
         <button class="rail-btn" id="railPrev" aria-label="Campagnes précédentes"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -292,7 +296,10 @@
 
     <div class="method-bottom">
       <div class="cy" id="cy" data-r>
-        <h3 class="cy-title">Le cycle de la performance publicitaire</h3>
+        <div class="cy-head">
+          <h3 class="cy-title">Le cycle de la performance publicitaire</h3>
+          <p class="cy-hint"><span class="on-mouse">Passez la souris sur une étape pour voir l'idée en détail.</span><span class="on-touch">Touchez une étape pour voir l'idée en détail.</span></p>
+        </div>
         <div class="cy-grid">
           <button type="button" class="cy-l cy-a0" data-i="0" style="--c:#2FBF7A;--t:#D3F5E4;--k:#0B6B45" data-more="Toutes les créas n'ont pas le même rôle : certaines font connaître la marque, d'autres amènent du trafic, d'autres vendent. En les dosant, on évite de répéter le même message à la même audience, ce qui use la marque." data-practice="Un mélange de formats (notoriété, trafic, conversion) plutôt qu'une seule pub diffusée partout."><span class="cy-name"><i class="cy-dot"></i>Dosage de la créativité</span><span class="cy-short">Équilibrer notoriété, trafic et performance pour éviter l'épuisement de marque.</span></button>
           <button type="button" class="cy-l cy-a1" data-i="1" style="--c:#8DB82F;--t:#E5F3C4;--k:#4A6410" data-more="Sur les réseaux, on décide de rester ou de scroller en un instant. Le début de la créa doit poser tout de suite le sujet, la promesse ou le problème, et rester en mémoire." data-practice="Une accroche visuelle ou une phrase dès la première seconde, pas un logo qui s'anime."><span class="cy-name"><i class="cy-dot"></i>Impact des premières secondes</span><span class="cy-short">Utiliser les premières secondes pour capturer l'attention et l'impact mémoriel.</span></button>
@@ -340,8 +347,7 @@
 </svg>
         </div>
         <div class="cy-panel" id="cyPanel" aria-live="polite">
-          <p class="cy-hint">Passez la souris sur une étape (ou touchez-la) pour voir l'idée en détail.</p>
-          <div class="cy-body" hidden>
+          <div class="cy-body">
             <h4 class="cy-ptitle"></h4>
             <p class="cy-pmore"></p>
             <p class="cy-ppractice"><strong>En pratique :</strong> <span></span></p>
@@ -443,7 +449,7 @@
   <div class="wrap">
     <div class="sec-head" data-r>
       <h2>Ce que je peux faire pour vous.</h2>
-      <p class="lead">Une offre principale pour tout piloter, trois missions ciblées si vous avez besoin d'un seul des piliers.</p>
+      <p class="lead">Une offre principale pour tout piloter, des missions ciblées, et deux offres à part : la création de sites et la formation IA.</p>
     </div>
     <div class="offer-grid" data-stagger>
       <article class="offer offer--main" data-r data-lowpoly-host>
@@ -491,6 +497,34 @@
         <a class="link-arrow" href="mailto:sonzini.matis@gmail.com?subject=Strat%C3%A9gie%20cross-canal"><span>Me contacter</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
+    <div class="offer-duo" data-stagger>
+      <article class="offer offer--web" id="creation-sites" data-r>
+        <h3>Création de sites web</h3>
+        <p>Je conçois votre site de la structure à la mise en ligne, avec l'œil d'un publicitaire : un message clair, un design qui vous ressemble et un parcours qui mène au contact.</p>
+        <p class="ex-title">Des exemples à visiter</p>
+        <ul class="ex-list">
+          <li><a class="ex ex--roomca" href="https://roomca.fr/" target="_blank" rel="noopener noreferrer"><img src="assets/roomca-logo.webp" width="48" height="48" alt="" loading="lazy"><span><b>Roomca</b>roomca.fr</span><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></li>
+          <li><a class="ex ex--domalti" href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer"><span><b>Domalti</b>domalti.vercel.app</span><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></li>
+        </ul>
+        <a class="btn" href="mailto:sonzini.matis@gmail.com?subject=Cr%C3%A9ation%20de%20site%20web">Parler de mon site <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer offer--ia" id="formation-ia" data-r data-lowpoly-host>
+        <div class="offer-ia-top">
+          <div>
+            <h3>Formation IA</h3>
+            <p>Pour vous ou votre équipe : passer de «&nbsp;j'ai essayé ChatGPT&nbsp;» à une vraie méthode de travail.</p>
+          </div>
+          <div class="offer-ia-3d"><canvas data-lowpoly="ia" aria-hidden="true"></canvas></div>
+        </div>
+        <ul class="mods">
+          <li><b>Les bases</b><span>Comprendre l'IA et bien l'utiliser au quotidien.</span></li>
+          <li><b>Déléguer</b><span>Savoir quelles tâches lui confier, et comment.</span></li>
+          <li><b>Optimiser</b><span>Obtenir de meilleurs rendus, du brief à la correction.</span></li>
+          <li><b>Automatiser</b><span>Produire du contenu en continu, pour les ads ou l'organique.</span></li>
+        </ul>
+        <a class="btn btn--white" href="mailto:sonzini.matis@gmail.com?subject=Formation%20IA">Demander une formation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -499,7 +533,7 @@
   <div class="wrap">
     <div class="sec-head" data-r>
       <h2>Mes projets web.</h2>
-      <p class="lead">Des sites sur lesquels j'ai travaillé, à visiter en vrai.</p>
+      <p class="lead">Je crée aussi des sites web. En voici trois, à visiter en vrai.</p>
     </div>
     <div class="projects-grid" data-stagger>
       <article class="roomca" data-r>
@@ -524,10 +558,18 @@
       <a class="project project--b" href="https://www.reussir-son-annee-de-high-school-aux-etats-unis.com/" target="_blank" rel="noopener noreferrer" data-r data-lowpoly-host>
         <div>
           <h3>Réussir son année de high school aux États-Unis</h3>
-          <p class="project-kind">Site web</p>
+          <p class="project-kind">Le site d'un guide pour réussir son année d'études là-bas.</p>
           <span class="project-url">reussir-son-annee-de-high-school-aux-etats-unis.com <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span>
         </div>
         <div class="project-3d"><canvas data-lowpoly="marketing" data-tilt="0.25" aria-hidden="true"></canvas></div>
+      </a>
+      <a class="project project--c" href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer" data-r data-lowpoly-host>
+        <div>
+          <h3>Domalti</h3>
+          <p class="project-kind">Site web</p>
+          <span class="project-url">domalti.vercel.app <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span>
+        </div>
+        <div class="project-3d"><canvas data-lowpoly="ads" data-tilt="0.25" aria-hidden="true"></canvas></div>
       </a>
     </div>
   </div>
@@ -567,6 +609,7 @@
       <a href="https://mediaschool.eu/" target="_blank" rel="noopener noreferrer">Mediaschool</a>
       <a href="https://www.lsa-courtage.com/" target="_blank" rel="noopener noreferrer">LSA</a>
       <a href="https://roomca.fr" target="_blank" rel="noopener noreferrer">Roomca</a>
+      <a href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer">Domalti</a>
       <a href="https://www.reussir-son-annee-de-high-school-aux-etats-unis.com/" target="_blank" rel="noopener noreferrer">Réussir son année de high school aux États-Unis</a>
     </div>
   </div>
@@ -600,7 +643,7 @@
   <div class="wrap contact-grid">
     <div data-lowpoly-host>
       <h2 data-r>Parlons de votre budget pub.</h2>
-      <p class="lead" data-r style="--d:80ms">Freelance basé à Lyon, disponible pour du consulting paid social, de l'audit créatif et de la stratégie marketing globale. Dites-moi ce qu'il vous faut, je prépare le mail.</p>
+      <p class="lead" data-r style="--d:80ms">Freelance basé à Lyon, disponible pour vos campagnes, vos créas, votre stratégie marketing, votre site ou une formation IA. Dites-moi ce qu'il vous faut, je prépare le mail.</p>
       <form class="brief" id="brief" onsubmit="return false" data-r style="--d:120ms">
         <fieldset>
           <legend>Votre besoin</legend>
@@ -608,7 +651,9 @@
             <button type="button" class="pick" aria-pressed="false">Ads</button>
             <button type="button" class="pick" aria-pressed="false">Créa</button>
             <button type="button" class="pick" aria-pressed="false">Marketing</button>
-            <button type="button" class="pick" aria-pressed="false">IA et automatisation</button>
+            <button type="button" class="pick" aria-pressed="false">Site web</button>
+            <button type="button" class="pick" aria-pressed="false">Formation IA</button>
+            <button type="button" class="pick" aria-pressed="false">Automatisation</button>
             <button type="button" class="pick" aria-pressed="false">Je ne sais pas encore</button>
           </div>
         </fieldset>
@@ -640,6 +685,7 @@
     <nav aria-label="Liens">
       <a href="https://www.linkedin.com/in/matis-sonzini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:sonzini.matis@gmail.com">Email</a>
+      <a href="mentions-legales.html">Mentions légales</a>
       <a href="#top">Haut de page</a>
     </nav>
   </div>
