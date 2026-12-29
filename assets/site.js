@@ -339,6 +339,30 @@
     }, { threshold: 0.35 }).observe(v);
   })();
 
+  /* ---------- choix à onglets (pages métiers) ---------- */
+  $$('[data-picker]').forEach(function (root) {
+    var b = $$('.pk', root), p = $$('.pp', root);
+    function show(i) { b.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); p.forEach(function (x, k) { x.hidden = k !== i; }); }
+    b.forEach(function (x, i) { x.addEventListener('click', function () { show(i); }); });
+    show(0);
+  });
+  $$('.tri').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); }); });
+  $$('[data-score]').forEach(function (root) {
+    var c = $$('input', root), n = $('[data-score-n]', root), t = $('[data-score-t]', root);
+    function up() {
+      var k = c.filter(function (x) { return x.checked; }).length, first = c.filter(function (x) { return !x.checked; })[0];
+      n.textContent = k;
+      t.textContent = k === 6 ? 'Vous êtes prêt. Il reste à trouver les bons angles, et à tenir le rythme.'
+        : k === 0 ? 'Cochez les cases : je vous dis par où commencer.'
+        : 'Commencez par ceci : ' + $('b', first.closest('label')).textContent.toLowerCase() + '.';
+    }
+    c.forEach(function (x) { x.addEventListener('change', up); }); up();
+  });
+  $$('.nav-more').forEach(function (d) {
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; $('summary', d).focus(); } });
+  });
+
   /* ---------- menu mobile ---------- */
   (function menu() {
     var nav = $('.nav'), btn = $('.menu-btn'); if (!nav || !btn) return;

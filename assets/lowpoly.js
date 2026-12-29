@@ -185,6 +185,55 @@
     return m;
   }
 
+  function ngon(cx, cy, r, n, off) { var a = []; for (var i = 0; i < n; i++) { var t = (off || 0) + i / n * Math.PI * 2; a.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]); } return a; }
+  // loupe : anneau, verre, manche
+  function loupe() {
+    var m = new Mesh(), n = 10, o = ngon(0, 0, 1, n), q = ngon(0, 0, 0.74, n), d = 0.13, i;
+    for (i = 0; i < n; i++) {
+      var k = (i + 1) % n, c = [(o[i][0] + q[k][0]) / 2, (o[i][1] + q[k][1]) / 2, 0], P = function (p, z) { return [p[0], p[1], z]; };
+      m.add([P(o[i], d), P(o[k], d), P(q[k], d), P(q[i], d)], 0, c); m.add([P(o[i], -d), P(o[k], -d), P(q[k], -d), P(q[i], -d)], 0, c);
+      m.add([P(o[i], d), P(o[k], d), P(o[k], -d), P(o[i], -d)], 0, [0, 0, 0]);
+      m.faces.push({ p: [P(q[i], d), P(q[i], -d), P(q[k], -d), P(q[k], d)], n: norm([-(q[i][0] + q[k][0]), -(q[i][1] + q[k][1]), 0]), tone: 0 });
+    }
+    decal(m, q, -0.02, 1, 0, -0.3);
+    decal(m, [[-0.45, 0.1], [-0.1, 0.5], [0.02, 0.4], [-0.35, -0.02]], 0, 2, 1, -0.3);
+    var g = new Mesh(); extrude(g, [[0.66, -0.86], [0.86, -0.66], [1.78, -1.5], [1.72, -1.72], [1.5, -1.78]], -0.17, 0.17, [3, 3], [1.25, -1.25, 0]);
+    m.faces = m.faces.concat(g.faces); return m;
+  }
+  // manette de jeu
+  function pad() {
+    var m = new Mesh(), d = 0.24;
+    var s = [[-0.95, 0.72], [-0.35, 0.62], [0.35, 0.62], [0.95, 0.72], [1.38, 0.3], [1.55, -0.62], [1.2, -0.95], [0.72, -0.42], [-0.72, -0.42], [-1.2, -0.95], [-1.55, -0.62], [-1.38, 0.3]];
+    extrude(m, s, -d, d, [0, 1]); m.faces[0].at = [0, 0, d];
+    decal(m, rect(-1.03, 0.02, -0.43, 0.2), d + 0.02, 2, 1, d); decal(m, rect(-0.82, -0.19, -0.64, 0.41), d + 0.02, 2, 1, d);
+    decal(m, ngon(0.72, 0.34, 0.13, 8), d + 0.02, 3, 1, d); decal(m, ngon(0.96, 0.1, 0.13, 8), d + 0.02, 4, 1, d);
+    decal(m, ngon(0.72, -0.14, 0.13, 8), d + 0.02, 5, 1, d); decal(m, ngon(0.48, 0.1, 0.13, 8), d + 0.02, 2, 1, d);
+    return m;
+  }
+  // pion : socle, corps, tête
+  function pawn() {
+    var m = new Mesh(), n = 8, L = [[0.62, -0.95], [0.62, -0.75], [0.3, -0.6], [0.2, 0.15], [0.36, 0.25]], i, j;
+    for (j = 0; j < L.length - 1; j++) for (i = 0; i < n; i++) {
+      var A = i / n * Math.PI * 2, B = (i + 1) / n * Math.PI * 2, p = function (l, t) { return [Math.cos(t) * l[0], l[1], Math.sin(t) * l[0]]; };
+      m.add([p(L[j], A), p(L[j], B), p(L[j + 1], B), p(L[j + 1], A)], 0, [0, (L[j][1] + L[j + 1][1]) / 2, 0]);
+    }
+    icosphere(0.42, 6, 0.03).faces.forEach(function (f) { m.faces.push({ p: f.p.map(function (q) { return [q[0], q[1] + 0.55, q[2]]; }), n: f.n, tone: 0 }); });
+    return m;
+  }
+  // fenêtre de site
+  function browser() {
+    var m = new Mesh(), d = 0.1;
+    extrude(m, rect(-1.6, -1.1, 1.6, 1.1, 0.16), -d, d, [0, 1]); m.faces[0].at = [0, 0, d];
+    decal(m, rect(-1.5, 0.78, 1.5, 1, 0.08), d + 0.01, 1, 1, d);
+    decal(m, rect(-1.35, 0.32, 0.1, 0.52), d + 0.01, 2, 1, d); decal(m, rect(-1.35, 0, -0.25, 0.2), d + 0.01, 2, 1, d);
+    decal(m, rect(-1.35, -0.42, -0.65, -0.18, 0.1), d + 0.02, 3, 2, d);
+    decal(m, rect(0.35, -0.85, 1.4, 0.55, 0.12), d + 0.01, 4, 1, d);
+    decal(m, [[0.5, -0.7], [0.9, 0.05], [1.3, -0.7]], d + 0.02, 5, 2, d); decal(m, ngon(1.12, 0.28, 0.13, 8), d + 0.02, 6, 2, d);
+    decal(m, rect(-1.35, -0.85, -0.6, -0.62), d + 0.01, 1, 1, d); decal(m, rect(-0.48, -0.85, 0.2, -0.62), d + 0.01, 1, 1, d);
+    return m;
+  }
+  function cursor() { var m = new Mesh(); return extrude(m, [[0, 0], [0, -1.15], [0.27, -0.9], [0.46, -1.3], [0.68, -1.19], [0.5, -0.8], [0.85, -0.78]], -0.1, 0.1, [0, 0], [0.3, -0.75, 0]); }
+
   var SHAPES = { icosphere: icosphere, gem: gem, shield: shield, bars: bars, coin: coin, pyramid: pyramid };
 
   /* ---------- scènes : liste d'objets {mesh, pal, pos, scale, spin, orbit, bob} ---------- */
@@ -209,6 +258,28 @@
       { mesh: megaphone(), pal: [PAL.coral, PAL.paper, PAL.coral], pos: [-1.25, -0.75, 0.95], scale: 0.85, bob: { amp: 0.06, speed: 1.3 }, sway: 0.25 },
       { mesh: spark(0.5), pal: [PAL.green], pos: [-1.55, 1.15, 0.2], bob: { amp: 0.1, speed: 1.1 }, sway: 0.8 }
     ]; },
+    crea2: function () { return [
+      { mesh: phone(), pal: PHONE, pos: [0.15, 0, 0], scale: 1.02, sway: 0.3 },
+      { mesh: gem(0.62, 0.8, 8), pal: [PAL.green], pos: [-1.5, 0.75, 0.3], bob: { amp: 0.1, speed: 1.2 }, spinY: 0.6 },
+      { mesh: spark(0.55), pal: [PAL.gold], pos: [1.6, 1.15, 0.1], bob: { amp: 0.08, speed: 1.5 }, sway: 0.9 },
+      { mesh: megaphone(), pal: [PAL.blue, PAL.paper, PAL.blue], pos: [1.45, -0.95, 0.7], scale: 0.6, sway: 0.4 }
+    ]; },
+    seo: function () { return [
+      { mesh: bars(), pal: [PAL.paper], pos: [-0.35, -0.1, -1.2], scale: 0.95 },
+      { mesh: loupe(), pal: [PAL.ink, PAL.paper, PAL.blue, PAL.gold], pos: [0.1, 0.25, 0.8], scale: 0.98, sway: 0.25, bob: { amp: 0.08, speed: 1.1 } },
+      { mesh: spark(0.5), pal: [PAL.blue, PAL.violet], pos: [-1.55, 1.3, 0.4], sway: 0.8, bob: { amp: 0.08, speed: 1.4 } }
+    ]; },
+    jeu: function () { return [
+      { mesh: pad(), pal: [PAL.paper, PAL.violet, PAL.ink, PAL.gold, PAL.coral, PAL.green], pos: [0, -0.35, 0.3], scale: 1.08, sway: 0.28, tilt: 0.12 },
+      { mesh: pawn(), pal: [PAL.gold], pos: [-1.35, 1.2, -0.5], scale: 0.72, spinY: 0.5 },
+      { mesh: pawn(), pal: [PAL.coral], pos: [0.1, 1.45, -0.9], scale: 0.72, spinY: 0.5 },
+      { mesh: pawn(), pal: [PAL.green], pos: [1.45, 1.15, -0.5], scale: 0.72, spinY: 0.5 }
+    ]; },
+    web: function () { return [
+      { mesh: browser(), pal: [PAL.paper, PAL.blue, PAL.ink, PAL.coral, PAL.blue, PAL.paper, PAL.gold], pos: [0, 0.15, 0], scale: 1.12, sway: 0.28 },
+      { mesh: cursor(), pal: [PAL.ink], pos: [0.55, -0.35, 1], scale: 0.85, bob: { amp: 0.09, speed: 1.6 }, sway: 0.15 },
+      { mesh: gem(0.42, 0.55, 6), pal: [PAL.coral], pos: [-1.75, -1.15, 0.5], spinY: 0.7 }
+    ]; },
     crea: function () { return [{ mesh: gem(1.05, 1.3, 8), pal: [PAL.coral], scale: 1, spinY: 0.5 }, { mesh: gem(0.28, 0.4, 5), pal: [PAL.blue], orbit: { r: 1.7, y: 0.5, speed: 0.7, ph: 1 }, spinY: 1.1 }, { mesh: pyramid(0.2, 0.45), pal: [PAL.gold], orbit: { r: 1.6, y: -0.6, speed: 0.7, ph: 4 }, spinY: 1.3 }]; },
 ia: function () { return [{ mesh: spark(1.75), pal: [PAL.paper, PAL.blue], sway: 0.6 }, { mesh: spark(0.6), pal: [PAL.gold], pos: [1.75, 1.05, 0.2], sway: 0.9 }, { mesh: icosphere(0.34, 3, 0.05), pal: [PAL.green], orbit: { r: 1.9, y: -0.9, speed: 0.7, ph: 0 }, spinY: 1 }]; },
     shield: function () { return [{ mesh: shield(), pal: [PAL.blue, PAL.blue, PAL.paper], scale: 1.1, spinY: 0, sway: 0.55 }]; }
@@ -222,7 +293,7 @@ ia: function () { return [{ mesh: spark(1.75), pal: [PAL.paper, PAL.blue], sway:
     this.objs = SCENES[name](); this.t = Math.random() * 10; this.px = 0; this.py = 0; this.tx = 0; this.ty = 0;
     this.opts = opts || {}; this.visible = false; this.last = 0; this.raf = 0;
     this.baseTilt = this.opts.tilt === undefined ? 0.3 : this.opts.tilt;
-    this.zoom = { studio: 0.84, ia: 0.82, hero: 0.98 }[name] || 1;
+    this.zoom = { studio: 0.84, ia: 0.82, hero: 0.98, crea2: 0.92, seo: 0.88, jeu: 0.92, web: 0.92 }[name] || 1;
     this.resize();
   }
   Stage.prototype.resize = function () {
