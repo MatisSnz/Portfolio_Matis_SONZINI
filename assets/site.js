@@ -218,6 +218,14 @@
     return c;
   }
 
+  // vidéos de la grille « Je conçois, et je produis » : même lecteur que le carrousel
+  $$('.fmt li[data-v]').forEach(function (li) {
+    var im = $('img', li);
+    var media = $('.cmp-media', card({ v: li.dataset.v, poster: im.getAttribute('src'), brand: 'Tailleur Auto', title: li.dataset.t }));
+    li.replaceChild(media, im);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (!en[0].isIntersecting && active === media) stop(media); }).observe(media);
+  });
+
   if (rail) {
     var items = NEW.slice(), i = 0;
     while (i < V.length || i < I.length) {
@@ -268,7 +276,7 @@
 
     // pause la vidéo active quand elle sort de l'écran
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { if (!en[0].isIntersecting) stop(active); }, { threshold: 0 }).observe(rail);
+      new IntersectionObserver(function (en) { if (!en[0].isIntersecting && active && rail.contains(active)) stop(active); }, { threshold: 0 }).observe(rail);
     }
   }
 
@@ -291,29 +299,6 @@
     });
   });
   refresh();
-
-  /* ---------- simulateur de budget ---------- */
-  (function sim() {
-    var root = $('#simulateur'); if (!root) return;
-    var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }), n1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    var ids = ['Budget', 'Cpa', 'Panier', 'Baisse'];
-    function calc() {
-      var v = {};
-      ids.forEach(function (k) {
-        var i = $('#s' + k); v[k] = parseFloat(i.value);
-        var txt = nf.format(v[k]) + (k === 'Baisse' ? ' %' : ' €');
-        $('#o' + k).textContent = txt; i.setAttribute('aria-valuetext', txt);
-        i.style.setProperty('--p', ((v[k] - i.min) / (i.max - i.min) * 100) + '%');
-      });
-      var now = v.Budget / v.Cpa, neu = v.Budget / (v.Cpa * (1 - v.Baisse / 100));
-      $('#rGain').textContent = '+' + nf.format((neu - now) * v.Panier) + ' €';
-      $('#rNow').textContent = nf.format(now) + ' ventes, ROAS ' + n1.format(now * v.Panier / v.Budget);
-      $('#rNew').textContent = nf.format(neu) + ' ventes, ROAS ' + n1.format(neu * v.Panier / v.Budget);
-      $('#bNow').style.width = (now / neu * 100) + '%';
-    }
-    ids.forEach(function (k) { $('#s' + k).addEventListener('input', calc); });
-    calc();
-  })();
 
   /* ---------- lecteur de jeux ---------- */
   (function games() {
