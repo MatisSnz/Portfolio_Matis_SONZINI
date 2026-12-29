@@ -48,7 +48,8 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pilotage et reporting" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stratégie cross-canal" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de sites web" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formation IA" } }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formation IA" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de jeux web de formation" } }
   ],
   "sameAs": ["https://www.linkedin.com/in/matis-sonzini/"]
 }
@@ -105,9 +106,9 @@
         <span class="w" style="--i:0"><span>Ads,</span></span>
         <span class="w" style="--i:1"><span>créa,</span></span>
         <span class="w" style="--i:2"><span>marketing.</span></span>
-        <span class="w" style="--i:3"><span>Tout</span></span>
+        <span class="hl"><span class="w" style="--i:3"><span>Tout</span></span>
         <span class="w" style="--i:4"><span>se</span></span>
-        <span class="w" style="--i:5"><span>tient.</span></span>
+        <span class="w" style="--i:5"><span>tient.</span></span></span>
       </h1>
       <p class="hero-lead" data-r>
         Consultant à Lyon. Je pilote vos budgets sur
@@ -200,7 +201,7 @@
 <section class="sec trust" id="budget">
   <div class="wrap trust-grid">
     <div data-lowpoly-host>
-      <h2 data-r>Votre budget pub, sous contrôle.</h2>
+      <h2 data-r>Votre budget pub, <span class="hl">sous contrôle.</span></h2>
       <p class="lead" data-r style="--d:80ms">Un budget média se protège avant de se dépenser. Voici comment je travaille, du premier audit au dernier reporting.</p>
       <div class="trust-3d"><canvas data-lowpoly="shield" aria-hidden="true"></canvas></div>
     </div>
@@ -229,6 +230,28 @@
       </div>
     </div>
   </div>
+    <div class="wrap">
+    <div class="sim" id="simulateur" data-r>
+      <div class="sim-in">
+        <h3>Faites le calcul vous-même</h3>
+        <p>Que change un coût par vente plus bas, à budget égal ? Déplacez les curseurs avec vos chiffres.</p>
+        <div class="field"><label for="sBudget">Budget pub par mois</label><output id="oBudget" for="sBudget">5 000 €</output><input type="range" id="sBudget" min="500" max="50000" step="500" value="5000"></div>
+        <div class="field"><label for="sCpa">Coût par vente aujourd'hui</label><output id="oCpa" for="sCpa">40 €</output><input type="range" id="sCpa" min="5" max="150" step="1" value="40"></div>
+        <div class="field"><label for="sPanier">Panier moyen</label><output id="oPanier" for="sPanier">80 €</output><input type="range" id="sPanier" min="10" max="500" step="5" value="80"></div>
+        <div class="field"><label for="sBaisse">Baisse du coût par vente à tester</label><output id="oBaisse" for="sBaisse">20 %</output><input type="range" id="sBaisse" min="0" max="60" step="5" value="20"></div>
+      </div>
+      <div class="sim-out">
+        <p class="sim-label">Chiffre d'affaires en plus, chaque mois</p>
+        <p class="sim-big num" id="rGain">+2 500 €</p>
+        <div class="sim-rows">
+          <div><span>Aujourd'hui</span><i><b id="bNow" style="width:80%"></b></i><strong class="num" id="rNow">125 ventes, ROAS 2,0</strong></div>
+          <div class="is-new"><span>Avec cette baisse</span><i><b id="bNew" style="width:100%"></b></i><strong class="num" id="rNew">156 ventes, ROAS 2,5</strong></div>
+        </div>
+        <p class="sim-note">Calcul indicatif à partir de vos chiffres, pas une promesse de résultat.</p>
+        <a class="btn btn--white" href="mailto:sonzini.matis@gmail.com?subject=Audit%20de%20mon%20compte%20publicitaire">Faire auditer mon compte <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    </div>
 </section>
 
 <!-- ===== CAMPAGNES ===== -->
@@ -449,7 +472,7 @@
   <div class="wrap">
     <div class="sec-head" data-r>
       <h2>Ce que je peux faire pour vous.</h2>
-      <p class="lead">Une offre principale pour tout piloter, des missions ciblées, et deux offres à part : la création de sites et la formation IA.</p>
+      <p class="lead">Une offre principale pour tout piloter, des missions ciblées, et trois offres à part : sites web, formation IA et jeux pour former.</p>
     </div>
     <div class="offer-grid" data-stagger>
       <article class="offer offer--main" data-r data-lowpoly-host>
@@ -503,8 +526,8 @@
         <p>Je conçois votre site de la structure à la mise en ligne, avec l'œil d'un publicitaire : un message clair, un design qui vous ressemble et un parcours qui mène au contact.</p>
         <p class="ex-title">Des exemples à visiter</p>
         <ul class="ex-list">
-          <li><a class="ex ex--roomca" href="https://roomca.fr/" target="_blank" rel="noopener noreferrer"><img src="assets/roomca-logo.webp" width="48" height="48" alt="" loading="lazy"><span><b>Roomca</b>roomca.fr</span><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></li>
-          <li><a class="ex ex--domalti" href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer"><span><b>Domalti</b>domalti.vercel.app</span><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></li>
+          <li><a class="ex" href="https://roomca.fr/" target="_blank" rel="noopener noreferrer"><img src="assets/site-roomca.webp" width="1080" height="675" alt="Page d'accueil du site Roomca" loading="lazy"><span><b>Roomca</b>Sensibilisation cyber</span></a></li>
+          <li><a class="ex" href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/site-domalti.webp" width="1080" height="675" alt="Page d'accueil du site Domalti" loading="lazy"><span><b>Domalti</b>Gestion de patrimoine</span></a></li>
         </ul>
         <a class="btn" href="mailto:sonzini.matis@gmail.com?subject=Cr%C3%A9ation%20de%20site%20web">Parler de mon site <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -525,6 +548,32 @@
         <a class="btn btn--white" href="mailto:sonzini.matis@gmail.com?subject=Formation%20IA">Demander une formation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ===== JEUX WEB ===== -->
+<section class="sec games" id="jeux">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <h2>Des jeux web pour former vos équipes.</h2>
+      <p class="lead">On retient mieux ce qu'on a joué. Je crée des jeux qui s'ouvrent dans le navigateur, en 3D ou en 2D, sur le sujet que vous devez transmettre.</p>
+    </div>
+    <div class="games-grid" data-r>
+      <div class="stage">
+        <video id="gameVideo" src="jeux/un-deux-trois-stop.mp4" poster="jeux/un-deux-trois-stop.jpg" width="1080" height="580" muted loop playsinline preload="none" aria-label="Extrait du jeu 1, 2, 3 stop"></video>
+        <div class="stage-bar"><span id="gameName">1, 2, 3 stop</span><button type="button" class="stage-btn" id="gameToggle">Lecture</button></div>
+      </div>
+      <div class="games-side">
+        <ul class="game-list" aria-label="Choisir un jeu">
+          <li><button type="button" class="game" aria-pressed="true" data-game="un-deux-trois-stop"><b>1, 2, 3 stop</b><span>Avancez dans le couloir, lâchez tout dès qu'un message suspect arrive sur le téléphone.</span></button></li>
+          <li><button type="button" class="game" aria-pressed="false" data-game="interrogatoire"><b>L'interrogatoire</b><span>Qui a causé la fuite ? On questionne les suspects, on croise les réponses, on accuse.</span></button></li>
+          <li><button type="button" class="game" aria-pressed="false" data-game="kelca"><b>Le quiz géant</b><span>Question sur grand écran, chaque joueur fait marcher son personnage vers sa réponse.</span></button></li>
+          <li><button type="button" class="game" aria-pressed="false" data-game="train"><b>Le train des bons réflexes</b><span>Un mail douteux, deux voies : la bonne décision aiguille le train.</span></button></li>
+        </ul>
+        <a class="btn" href="mailto:sonzini.matis@gmail.com?subject=Cr%C3%A9ation%20d%27un%20jeu%20de%20formation">Imaginer mon jeu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="games-note">Ces quatre jeux viennent de Roomca et portent sur la cybersécurité. Le principe s'adapte à d'autres sujets : accueil des nouveaux, sécurité, produit, vente.</p>
   </div>
 </section>
 
@@ -561,15 +610,15 @@
           <p class="project-kind">Le site d'un guide pour réussir son année d'études là-bas.</p>
           <span class="project-url">reussir-son-annee-de-high-school-aux-etats-unis.com <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span>
         </div>
-        <div class="project-3d"><canvas data-lowpoly="marketing" data-tilt="0.25" aria-hidden="true"></canvas></div>
+        <div class="project-img project-img--tall"><img src="campaigns/posters/guide-high-school-usa-livre.jpg" width="420" height="746" alt="Lycée américain en low poly, extrait de la vidéo du guide" loading="lazy"></div>
       </a>
       <a class="project project--c" href="https://domalti.vercel.app/" target="_blank" rel="noopener noreferrer" data-r data-lowpoly-host>
         <div>
           <h3>Domalti</h3>
-          <p class="project-kind">Site web</p>
+          <p class="project-kind">Le site de Ludovic Diguet, conseiller en gestion de patrimoine à Clermont-Ferrand.</p>
           <span class="project-url">domalti.vercel.app <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span>
         </div>
-        <div class="project-3d"><canvas data-lowpoly="ads" data-tilt="0.25" aria-hidden="true"></canvas></div>
+        <div class="project-img"><img src="assets/site-domalti.webp" width="1080" height="675" alt="Page d'accueil du site Domalti" loading="lazy"></div>
       </a>
     </div>
   </div>
@@ -642,7 +691,7 @@
 <section class="sec contact" id="contact">
   <div class="wrap contact-grid">
     <div data-lowpoly-host>
-      <h2 data-r>Parlons de votre budget pub.</h2>
+      <h2 data-r>Parlons de votre <span class="hl">budget pub.</span></h2>
       <p class="lead" data-r style="--d:80ms">Freelance basé à Lyon, disponible pour vos campagnes, vos créas, votre stratégie marketing, votre site ou une formation IA. Dites-moi ce qu'il vous faut, je prépare le mail.</p>
       <form class="brief" id="brief" onsubmit="return false" data-r style="--d:120ms">
         <fieldset>
@@ -653,6 +702,7 @@
             <button type="button" class="pick" aria-pressed="false">Marketing</button>
             <button type="button" class="pick" aria-pressed="false">Site web</button>
             <button type="button" class="pick" aria-pressed="false">Formation IA</button>
+            <button type="button" class="pick" aria-pressed="false">Jeu de formation</button>
             <button type="button" class="pick" aria-pressed="false">Automatisation</button>
             <button type="button" class="pick" aria-pressed="false">Je ne sais pas encore</button>
           </div>
@@ -673,7 +723,7 @@
         </div>
       </form>
     </div>
-    <div class="contact-3d"><canvas data-lowpoly="adsw" data-tilt="0.35" aria-hidden="true"></canvas></div>
+    <div class="contact-3d"><canvas data-lowpoly="studio" data-tilt="0.22" aria-hidden="true"></canvas></div>
   </div>
 </section>
 

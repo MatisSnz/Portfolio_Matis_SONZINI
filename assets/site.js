@@ -292,6 +292,53 @@
   });
   refresh();
 
+  /* ---------- simulateur de budget ---------- */
+  (function sim() {
+    var root = $('#simulateur'); if (!root) return;
+    var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }), n1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var ids = ['Budget', 'Cpa', 'Panier', 'Baisse'];
+    function calc() {
+      var v = {};
+      ids.forEach(function (k) {
+        var i = $('#s' + k); v[k] = parseFloat(i.value);
+        var txt = nf.format(v[k]) + (k === 'Baisse' ? ' %' : ' €');
+        $('#o' + k).textContent = txt; i.setAttribute('aria-valuetext', txt);
+        i.style.setProperty('--p', ((v[k] - i.min) / (i.max - i.min) * 100) + '%');
+      });
+      var now = v.Budget / v.Cpa, neu = v.Budget / (v.Cpa * (1 - v.Baisse / 100));
+      $('#rGain').textContent = '+' + nf.format((neu - now) * v.Panier) + ' €';
+      $('#rNow').textContent = nf.format(now) + ' ventes, ROAS ' + n1.format(now * v.Panier / v.Budget);
+      $('#rNew').textContent = nf.format(neu) + ' ventes, ROAS ' + n1.format(neu * v.Panier / v.Budget);
+      $('#bNow').style.width = (now / neu * 100) + '%';
+    }
+    ids.forEach(function (k) { $('#s' + k).addEventListener('input', calc); });
+    calc();
+  })();
+
+  /* ---------- lecteur de jeux ---------- */
+  (function games() {
+    var v = $('#gameVideo'), t = $('#gameToggle'); if (!v) return;
+    var wanted = !reduce, seen = false;
+    function label() { t.textContent = v.paused ? 'Lecture' : 'Pause'; }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(label); }
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    t.addEventListener('click', function () { wanted = v.paused; if (v.paused) play(); else v.pause(); });
+    $$('.game').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.game').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        var g = b.getAttribute('data-game');
+        v.poster = 'jeux/' + g + '.jpg'; v.src = 'jeux/' + g + '.mp4';
+        v.setAttribute('aria-label', 'Extrait du jeu ' + $('b', b).textContent);
+        $('#gameName').textContent = $('b', b).textContent;
+        wanted = true; play();
+      });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      if (seen && wanted) play(); else if (!seen && !v.paused) v.pause();
+    }, { threshold: 0.35 }).observe(v);
+  })();
+
   /* ---------- menu mobile ---------- */
   (function menu() {
     var nav = $('.nav'), btn = $('.menu-btn'); if (!nav || !btn) return;
