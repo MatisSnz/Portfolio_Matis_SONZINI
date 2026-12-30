@@ -304,17 +304,20 @@
   (function games() {
     var v = $('#gameVideo'), t = $('#gameToggle'); if (!v) return;
     var wanted = !reduce, seen = false;
-    function label() { t.textContent = v.paused ? 'Lecture' : 'Pause'; }
+    function label() { t.classList.toggle('is-on', !v.paused); t.setAttribute('aria-label', v.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause'); }
     function play() { var p = v.play(); if (p && p.catch) p.catch(label); }
     v.addEventListener('play', label); v.addEventListener('pause', label);
     t.addEventListener('click', function () { wanted = v.paused; if (v.paused) play(); else v.pause(); });
-    $$('.game').forEach(function (b) {
+    var list = $$('.game');
+    function step(d) { var i = list.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }); list[(i + d + list.length) % list.length].click(); }
+    $('#gamePrev').addEventListener('click', function () { step(-1); }); $('#gameNext').addEventListener('click', function () { step(1); });
+    list.forEach(function (b, n) {
       b.addEventListener('click', function () {
-        $$('.game').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        list.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         var g = b.getAttribute('data-game');
         v.poster = 'jeux/' + g + '.jpg'; v.src = 'jeux/' + g + '.mp4';
         v.setAttribute('aria-label', 'Extrait du jeu ' + $('b', b).textContent);
-        $('#gameName').textContent = $('b', b).textContent;
+        $('#gameName').textContent = $('b', b).textContent; $('#gameCount').textContent = (n + 1) + ' / ' + list.length;
         wanted = true; play();
       });
     });

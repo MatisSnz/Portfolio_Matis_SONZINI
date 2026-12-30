@@ -61,7 +61,7 @@
 <script>document.documentElement.className += ' js';</script>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body class="v v--jx">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -98,11 +98,11 @@
   </div>
 </section>
 <section class="sec games"><div class="wrap">
-    <h2 class="games-h">Quatre jeux déjà jouables, faits pour Roomca</h2>
+    <div class="games-head"><h2>Quatre jeux déjà jouables, faits pour Roomca</h2><div class="player" role="group" aria-label="Commandes des vidéos de jeux"><button type="button" class="player-b" id="gamePrev" aria-label="Jeu précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4.5v15L5 12z"/></svg></button><button type="button" class="player-b player-b--main" id="gameToggle" aria-label="Lire la vidéo"><svg class="pl-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="pl-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button><button type="button" class="player-b" id="gameNext" aria-label="Jeu suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5v15L19 12z"/></svg></button></div></div>
     <div class="games-grid" data-r>
       <div class="stage">
         <video id="gameVideo" src="jeux/un-deux-trois-stop.mp4" poster="jeux/un-deux-trois-stop.jpg" width="1080" height="580" muted loop playsinline preload="none" aria-label="Extrait du jeu 1, 2, 3 stop"></video>
-        <div class="stage-bar"><span id="gameName">1, 2, 3 stop</span><button type="button" class="stage-btn" id="gameToggle">Lecture</button></div>
+        <div class="stage-bar"><span id="gameName" aria-live="polite">1, 2, 3 stop</span><span class="stage-n" id="gameCount">1 / 4</span></div>
       </div>
       <div class="games-side">
         <ul class="game-list" aria-label="Choisir un jeu">
@@ -167,6 +167,6 @@
   </div>
 </footer>
 <script src="assets/lowpoly.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=10" defer></script>
 </body>
 </html>
